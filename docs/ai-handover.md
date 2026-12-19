@@ -3,6 +3,19 @@
 Einstieg für jede neue Session. Stand 08.10.2026, geprüft an `main` (Merge-Commit `3f136c1`) und
 am Live-Server.
 
+## 19.12.2026: Google-Indexierung behoben (Issue 62, PR 63)
+
+Live seit 19.12.2026, per curl nachgemessen: `www.diktiv.com` und `/index.html` leiten per 301 auf
+`https://diktiv.com/` (Regel in `site/.htaccess`, http→https macht Hostpoint selbst). Startseite DE
+ist kanonisch `https://diktiv.com/`, interne Links auf `/`, jede Seite hat ein eigenes Canonical.
+`sitemap.xml` und `robots.txt` sind live (vorher lieferte Hostpoint ein Standard-robots.txt).
+DNS läuft über Cloudflare nur als DNS (graue Wolke), Umleitungen gehören deshalb in `.htaccess`.
+Der Hostpoint-Explorer zeigt keine Dateien mit Punkt am Anfang. Sitemap am 19.12. eingereicht
+(Status «Erfolgreich», 8 Seiten), Indexierung für `/` und `/index-en.html` neu beantragt.
+Search Console diktiv.com gehört dem Google-Konto web@xonex.ch, in Chrome per
+`https://search.google.com/search-console?resource_id=sc-domain:diktiv.com&authuser=web@xonex.ch`.
+Der Service-Account des Skripts `gsc_index.py` ist dort nicht eingetragen (403).
+
 ## 1. Ziel und aktueller Stand
 
 Öffentliche Website der Windows-Diktier-App Diktiv unter **https://diktiv.com**. Statische
